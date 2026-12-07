@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Home | Student Records{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">COLLEGE DATABASE</p>
+  <h1>Student Record Management System</h1>
+  <p>Manage student information with Python Flask, PyMongo and MongoDB.</p>
+  <div class="status"><span class="dot {{ 'online' if connected else 'offline' }}"></span>
+    MongoDB {{ 'connected' if connected else 'not connected' }}</div>
+</section>
+<section class="stats"><div class="stat"><span>Total students</span><strong>{{ count }}</strong></div>
+<div class="stat"><span>Database</span><strong>CollegeDB</strong></div>
+<div class="stat"><span>Collection</span><strong>students</strong></div></section>
+<h2>Manage records</h2>
+<div class="cards">
+  <a class="card" href="{{ url_for('add_student') }}"><span>＋</span><h3>Add Student</h3><p>Register a new student.</p></a>
+  <a class="card" href="{{ url_for('view_students') }}"><span>▤</span><h3>View Students</h3><p>Browse all saved records.</p></a>
+  <a class="card" href="{{ url_for('search_student') }}"><span>⌕</span><h3>Search Student</h3><p>Find a student by ID.</p></a>
+  <a class="card" href="{{ url_for('update_student') }}"><span>✎</span><h3>Update Student</h3><p>Edit student information.</p></a>
+  <a class="card" href="{{ url_for('delete_student') }}"><span>×</span><h3>Delete Student</h3><p>Remove a student record.</p></a>
+  <a class="card" href="{{ url_for('filter_students') }}"><span>☷</span><h3>Filter Students</h3><p>Run the required MongoDB filters.</p></a>
+</div>
+{% endblock %}

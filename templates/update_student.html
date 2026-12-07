@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Update Student{% endblock %}
+{% block content %}
+<div class="panel narrow"><h1>Update Student</h1>
+<form method="post" class="inline-form"><label>Student ID<input name="student_id" placeholder="Enter Student ID" value="{{ student.student_id if student else '' }}" required></label><button class="btn" name="action" value="find" type="submit">Find Student</button></form>
+{% if student %}
+<form method="post" class="form-grid spaced">
+<input type="hidden" name="student_id" value="{{ student.student_id }}">
+<label>Student Name<input name="name" value="{{ student.name }}" required></label>
+<label>Age<input type="number" name="age" min="1" max="120" value="{{ student.age }}" required></label>
+<label>Department<input name="department" value="{{ student.department }}" required></label>
+<label>Marks<input type="number" name="marks" min="0" max="100" step="0.01" value="{{ student.marks }}" required></label>
+<input type="hidden" name="gender" value="{{ student.gender }}">
+<button class="btn full" type="submit">Save Changes</button>
+</form>{% endif %}</div>
+{% endblock %}

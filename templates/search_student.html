@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Search Student{% endblock %}
+{% block content %}
+<div class="panel narrow"><h1>Search Student</h1><form method="post" class="inline-form">
+<label>Student ID<input name="student_id" placeholder="Enter Student ID" required></label><button class="btn" type="submit">Search</button></form>
+{% if student %}<h2>Student details</h2><div class="details">
+{% for key,label in [('student_id','Student ID'),('name','Name'),('age','Age'),('gender','Gender'),('department','Department'),('marks','Marks')] %}
+<div><span>{{ label }}</span><strong>{{ student[key] }}</strong></div>{% endfor %}
+</div>{% endif %}</div>
+{% endblock %}

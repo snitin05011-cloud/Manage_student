@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}All Students{% endblock %}
+{% block content %}
+<div class="page-heading"><div><h1>All Students</h1><p class="muted">Student records stored in CollegeDB.</p></div><a class="btn" href="{{ url_for('add_student') }}">＋ Add Student</a></div>
+{% if students %}
+<div class="table-wrap"><table><thead><tr><th>Student ID</th><th>Name</th><th>Age</th><th>Gender</th><th>Department</th><th>Marks</th></tr></thead>
+<tbody>{% for s in students %}<tr><td><strong>{{ s.student_id }}</strong></td><td>{{ s.name }}</td><td>{{ s.age }}</td><td>{{ s.gender }}</td><td>{{ s.department }}</td><td>{{ s.marks }}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}<div class="empty">No student records found. Add your first student.</div>{% endif %}
+{% endblock %}

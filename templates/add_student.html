@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Add Student{% endblock %}
+{% block content %}
+<div class="panel narrow"><h1>Add Student</h1><p class="muted">Enter the student's details below.</p>
+<form method="post" class="form-grid">
+  <label>Student ID<input name="student_id" placeholder="e.g. S106" required></label>
+  <label>Student Name<input name="name" required></label>
+  <label>Age<input type="number" name="age" min="1" max="120" required></label>
+  <label>Gender<select name="gender" required><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select></label>
+  <label>Department<input name="department" placeholder="e.g. MCA" required></label>
+  <label>Marks<input type="number" name="marks" min="0" max="100" step="0.01" required></label>
+  <button class="btn full" type="submit">Save Student</button>
+</form></div>
+{% endblock %}

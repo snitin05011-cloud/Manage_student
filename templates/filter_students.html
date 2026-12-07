@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Filter Students{% endblock %}
+{% block content %}
+<h1>MongoDB Filtering</h1><p class="muted">Run the four filtering queries required in Q11.</p>
+<div class="panel">
+<form method="get" class="filter-form">
+<label>Filter type<select name="type">
+<option value="all" {{ 'selected' if filter_type == 'all' else '' }}>All students</option>
+<option value="department" {{ 'selected' if filter_type == 'department' else '' }}>By department</option>
+<option value="above75" {{ 'selected' if filter_type == 'above75' else '' }}>Marks greater than 75</option>
+<option value="between50and80" {{ 'selected' if filter_type == 'between50and80' else '' }}>Marks between 50 and 80</option>
+<option value="older20" {{ 'selected' if filter_type == 'older20' else '' }}>Age greater than 20</option>
+</select></label>
+<label>Department<input name="department" value="{{ department }}" placeholder="e.g. MCA"></label>
+<button class="btn" type="submit">Apply Filter</button></form></div>
+<h2>Results ({{ students|length }})</h2>
+{% if students %}<div class="table-wrap"><table><thead><tr><th>Student ID</th><th>Name</th><th>Age</th><th>Gender</th><th>Department</th><th>Marks</th></tr></thead><tbody>
+{% for s in students %}<tr><td>{{ s.student_id }}</td><td>{{ s.name }}</td><td>{{ s.age }}</td><td>{{ s.gender }}</td><td>{{ s.department }}</td><td>{{ s.marks }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<div class="empty">No matching students found.</div>{% endif %}
+{% endblock %}
